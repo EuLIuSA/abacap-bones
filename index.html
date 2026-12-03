@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abacap!! Bonés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* VOICE: amigável e próximo, como um vendedor que conhece o cliente pelo nome
+   IDEA: a vitrine de uma lojinha de bonés de bairro, com prateleira de madeira e luz azul da marca
+   PICTURE: o logo Abacap!! sobre preto no topo, depois a vitrine em carrossel com as fotos reais
+   COLOUR and TYPE: preto da marca, azul royal #1f5eff, branco, dourado da coroa só como acento; Yellowtail (pincel do logo), Baloo 2, Nunito
+   LAYOUT: cabeçalho fixo, herói escuro, vitrine, coleção com filtros, quiz de 3 perguntas, sacola lateral, rodapé com aviso */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b0d14);--soft:light-dark(#edf2ff,#121a2e);--card:light-dark(#ffffff,#141b2c);
+  --ink:light-dark(#10131c,#eef1f8);--muted:light-dark(#4a5164,#aab3c7);--line:light-dark(#d9e1f5,#26304a);
+  --blue:#1f5eff;--blue-ink:light-dark(#1546d6,#7ea2ff);--gold:#e2b23c;--black:#06070b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+.script{font-family:Yellowtail,cursive;font-weight:400;color:var(--blue-ink);font-size:26px;line-height:1.1}
+.lead{font-size:17px;color:var(--muted);max-width:60ch;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:800;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:#1546d6}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:rgba(31,94,255,.14)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+
+/* cabeçalho */
+header{position:sticky;top:0;z-index:30;background:rgba(6,7,11,.92);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid rgba(31,94,255,.35)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:Yellowtail,cursive;font-size:30px;color:#fff;text-decoration:none;text-shadow:0 0 14px rgba(31,94,255,.9);margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#dfe6ff;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px}
+nav a:hover{background:rgba(255,255,255,.08)}
+.bag-btn{position:relative;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;gap:8px}
+.bag-btn b{background:#fff;color:var(--blue);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+
+/* herói */
+.hero{background:radial-gradient(45% 60% at 20% 40%,rgba(31,94,255,.22),transparent 70%),#0a0a0c;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,54px)}
+.hero .script{color:#8fb0ff;font-size:30px}
+.hero p{color:#c9d3ef;font-size:17px;max-width:46ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .cta .ghost{color:#fff}
+.hero-pic{position:relative}
+.hero-pic img{width:100%;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
+.perks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 0;padding:0;list-style:none;color:#dfe6ff;font-weight:700;font-size:15px}
+.perks li{display:flex;align-items:center;gap:8px}
+.perks svg{width:20px;height:20px;flex:none;color:var(--gold)}
+
+/* vitrine (carrossel) */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.arrows{display:flex;gap:10px}
+.arrow{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
+.arrow:hover{border-color:var(--blue);color:var(--blue-ink)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(380px,82%);scroll-snap-align:center;border-radius:26px;overflow:hidden;position:relative;background:#2b1a10;box-shadow:0 14px 30px -18px rgba(10,20,60,.55)}
+.slide img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.slide figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(6,7,11,.78);backdrop-filter:blur(6px);color:#fff;border-radius:18px;padding:10px 10px 10px 16px}
+.slide figcaption strong{display:block;font-family:"Baloo 2";font-size:19px;line-height:1.1}
+.slide figcaption span{color:#b9c8ff;font-weight:700;white-space:nowrap}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots button{width:12px;height:12px;border-radius:999px;border:0;background:var(--line);padding:0}
+.dots button[aria-current=true]{width:30px;background:var(--blue)}
+
+/* coleção */
+.soft{background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.card{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(20,40,120,.55)}
+.card.flash{box-shadow:0 0 0 4px var(--gold)}
+.card img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.card .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:22px}
+.tag{align-self:flex-start;font-size:13px;font-weight:800;color:var(--blue-ink);background:light-dark(#e3ebff,#1c2747);border-radius:999px;padding:3px 10px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.price{font-family:"Baloo 2";font-size:24px;font-weight:800;white-space:nowrap}
+
+/* quiz */
+.quiz{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,40px);box-shadow:0 24px 40px -30px rgba(20,40,120,.6)}
+.prog{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .3s}
+.step{font-weight:800;color:var(--muted);font-size:14px;margin:0 0 14px}
+.quiz h3{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;min-height:56px;padding:12px 18px;border-radius:18px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;display:flex;flex-direction:column}
+.opt small{font-weight:600;color:var(--muted);font-size:14px}
+.opt:hover{border-color:var(--blue)}
+.result{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center}
+.result img{border-radius:22px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.result .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* sacola */
+.veil{position:fixed;inset:0;background:rgba(4,6,14,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.veil.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:50;background:var(--bg);color:var(--ink);transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px rgba(0,0,0,.5)}
+aside.on{transform:none}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--black);color:#fff}
+.ah h2{font-size:26px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px}
+.items{flex:1;overflow-y:auto;padding:12px 20px;display:grid;gap:12px;align-content:start}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.it img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.it strong{display:block;line-height:1.2}
+.it .m{color:var(--muted);font-size:14px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.af{padding:16px 20px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.note{font-size:13px;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);max-width:calc(100% - 32px);text-align:center;opacity:0;background:var(--black);color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;z-index:60;transition:.25s;border:2px solid var(--blue);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+footer{background:var(--black);color:#c9d3ef;text-align:center}
+footer .brand{display:inline-block;margin:0;font-size:40px}
+footer .script{color:#8fb0ff}
+.notice{margin:22px auto 0;max-width:560px;border:1px dashed rgba(143,176,255,.6);border-radius:16px;padding:12px 16px;font-weight:700;color:#fff}
+
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-pic{order:-1;max-width:420px;margin:0 auto}
+  nav{display:none}
+  .result{grid-template-columns:1fr;text-align:center}
+  .result img{max-width:240px;margin:0 auto}
+  .result .acts{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#inicio">Abacap!!</a>
+    <nav aria-label="Seções">
+      <a href="#vitrine">Vitrine</a>
+      <a href="#colecao">Coleção</a>
+      <a href="#quiz">Quiz do boné</a>
+    </nav>
+    <button class="bag-btn" id="openBag" aria-label="Abrir sacola">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      Sacola <b id="bagCount">0</b>
+    </button>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="script">Oi, que bom te ver por aqui!</p>
+      <h1>O boné certo deixa o seu dia mais leve</h1>
+      <p>Na Abacap!! a gente separa cada modelo com carinho, do básico de todo dia ao que faz você se sentir pronto pra sair. Dá uma olhada, experimenta o quiz e escolha o seu.</p>
+      <div class="cta">
+        <a class="btn" href="#colecao">Ver a coleção</a>
+        <a class="btn ghost" href="#quiz">Descubra seu boné</a>
+      </div>
+      <ul class="perks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Modelos conferidos um a um</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4 -3h10l4 3-3 3v10H6V10L3 7Z"/></svg>Estilo pra todo gosto</li>
+      </ul>
+    </div>
+    <div class="hero-pic"><img src="img/logo.jpg" alt="Logo Abacap!! Bonés: um boné preto com coroa dourada sobre respingos azuis, e o lema Estilo em cada detalhe" width="900" height="934"></div>
+  </div>
+</section>
+
+<section class="band" id="vitrine">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="script">Novidades da prateleira</p>
+        <h2>Vitrine Abacap!!</h2>
+      </div>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Foto anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arrow" id="next" aria-label="Próxima foto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Carrossel de fotos dos bonés"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="band soft" id="colecao">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="script">Escolhe com calma</p>
+        <h2>Nossa coleção</h2>
+        <p class="lead">Todos os modelos têm ajuste regulável atrás, então servem bem na maioria das cabeças.</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por estilo"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="quiz">
+  <div class="wrap">
+    <div class="head" style="justify-content:center;text-align:center">
+      <div>
+        <p class="script">Três perguntinhas rápidas</p>
+        <h2>Qual boné tem a sua cara?</h2>
+      </div>
+    </div>
+    <div class="quiz" id="quizBox" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Abacap!!</a>
+    <p class="script">Estilo em cada detalhe</p>
+    <p class="notice">Site criado para fins pedagógicos, sem vendas reais. Preços e pedidos são apenas uma simulação.</p>
+  </div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<aside id="bag" aria-label="Sacola de compras" aria-hidden="true">
+  <div class="ah"><h2>Sua sacola</h2><button class="x" id="closeBag" aria-label="Fechar sacola">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="af" id="bagFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const P=[
+  {id:'boss-preto',nome:'Boss Preto',estilo:'Clássico',preco:99.9,desc:'Preto com logo vazado e friso branco na aba. Elegante sem esforço.',res:'Você gosta de um visual alinhado, que combina com tudo e chama atenção na medida certa.'},
+  {id:'ny-offwhite',nome:'NY Off-White',estilo:'Clássico',preco:79.9,desc:'Off-white com bordado preto em relevo. O coringa do guarda-roupa.',res:'Seu estilo é atemporal: claro, limpo e fácil de combinar do jeans à roupa social.'},
+  {id:'ny-rosa',nome:'NY Rosa',estilo:'Street',preco:79.9,desc:'Rosa bebê com bordado 3D branco e assinatura lateral.',res:'Você é leve e cheio de personalidade, e não tem medo de uma cor que alegra o look.'},
+  {id:'b-vermelho',nome:'College B Vermelho',estilo:'Street',preco:69.9,desc:'Vermelho vivo com patch universitário da letra B.',res:'Despojado e cheio de energia: você curte peças que contam um pouco de quem você é.'},
+  {id:'lacoste-vermelho',nome:'Lacoste Vermelho',estilo:'Esportivo',preco:89.9,desc:'Vermelho intenso, aba curva com pespontos e jacaré bordado.',res:'Você une conforto e presença: vai do treino ao rolê sem perder o estilo.'},
+  {id:'dad-hat',nome:'Linha Dad Hat',estilo:'Esportivo',preco:59.9,desc:'Aba curva e tecido macio, em várias cores: preto, rosa, salmão, bege e mais.',res:'Prático acima de tudo: você quer um boné confortável pra usar todo dia, em qualquer cor.'}
+];
+const Q=[
+  {t:'Qual dessas frases combina mais com o seu jeito?',o:[
+    {l:'Gosto de um visual alinhado',s:'clássico, elegante',p:{'boss-preto':2,'ny-offwhite':2,'lacoste-vermelho':1}},
+    {l:'Sou mais despojado',s:'estilo de rua, à vontade',p:{'ny-rosa':2,'b-vermelho':2,'dad-hat':1}},
+    {l:'Prefiro o que é prático e esportivo',s:'conforto em primeiro lugar',p:{'lacoste-vermelho':2,'dad-hat':2,'b-vermelho':1}}]},
+  {t:'E as cores, quais você mais usa?',o:[
+    {l:'Escuras e neutras',s:'preto, bege, cinza',p:{'boss-preto':2,'ny-offwhite':1,'dad-hat':1}},
+    {l:'Vibrantes',s:'vermelho, cores que chamam atenção',p:{'lacoste-vermelho':2,'b-vermelho':2}},
+    {l:'Claras e suaves',s:'branco, rosa, tons pastel',p:{'ny-rosa':2,'ny-offwhite':2,'dad-hat':1}}]},
+  {t:'Onde o seu boné vai te acompanhar mais?',o:[
+    {l:'No dia a dia',s:'escola, trabalho, rolê com os amigos',p:{'dad-hat':2,'ny-rosa':1,'ny-offwhite':1,'b-vermelho':1}},
+    {l:'Para sair e se arrumar',s:'passeios e ocasiões especiais',p:{'boss-preto':2,'ny-offwhite':1,'lacoste-vermelho':1}},
+    {l:'No esporte e ao ar livre',s:'treino, praia, sol',p:{'lacoste-vermelho':2,'dad-hat':2}}]}
+];
+const $=s=>document.querySelector(s);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const byId=id=>P.find(p=>p.id===id);
+const img=id=>'img/'+id+'.jpg';
+
+/* vitrine */
+const track=$('#track'),dots=$('#dots');
+track.innerHTML=P.map(p=>`<figure class="slide" style="margin:0"><img src="${img(p.id)}" alt="Boné ${p.nome}" loading="lazy"><figcaption><div><strong>${p.nome}</strong><span>${brl(p.preco)}</span></div><button class="btn sm" data-add="${p.id}">Quero</button></figcaption></figure>`).join('');
+dots.innerHTML=P.map((p,i)=>`<button aria-label="Ir para ${p.nome}" data-i="${i}"></button>`).join('');
+const slides=[...track.children];
+let cur=0;
+const go=i=>{cur=(i+slides.length)%slides.length;track.scrollTo({left:slides[cur].offsetLeft-(track.clientWidth-slides[cur].clientWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const mark=()=>{const c=track.scrollLeft+track.clientWidth/2;let b=0,d=1e9;slides.forEach((s,i)=>{const m=Math.abs(s.offsetLeft+s.clientWidth/2-c);if(m<d){d=m;b=i}});cur=b;[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===b))};
+track.addEventListener('scroll',()=>{clearTimeout(track._t);track._t=setTimeout(mark,80)});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+dots.onclick=e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)};
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+let hold=false;
+['mouseenter','focusin','touchstart'].forEach(ev=>track.addEventListener(ev,()=>hold=true,{passive:true}));
+['mouseleave','focusout'].forEach(ev=>track.addEventListener(ev,()=>hold=false));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden)go(cur+1)},4500);
+mark();
+
+/* coleção */
+const est=['Todos','Clássico','Street','Esportivo'];let filtro='Todos';
+const chips=$('#chips'),grid=$('#grid');
+const drawChips=()=>chips.innerHTML=est.map(e=>`<button class="chip" aria-pressed="${e===filtro}" data-f="${e}">${e}</button>`).join('');
+const drawGrid=()=>grid.innerHTML=P.filter(p=>filtro==='Todos'||p.estilo===filtro).map(p=>`<article class="card" id="card-${p.id}"><img src="${img(p.id)}" alt="Boné ${p.nome}" loading="lazy"><div class="in"><span class="tag">${p.estilo}</span><h3>${p.nome}</h3><p>${p.desc}</p><div class="row"><span class="price">${brl(p.preco)}</span><button class="btn sm" data-add="${p.id}">Adicionar à sacola</button></div></div></article>`).join('');
+chips.onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;drawChips();drawGrid()};
+drawChips();drawGrid();
+
+/* sacola */
+let bag={};
+try{bag=JSON.parse(localStorage.getItem('abacap-bag')||'{}')||{}}catch(e){bag={}}
+const save=()=>{try{localStorage.setItem('abacap-bag',JSON.stringify(bag))}catch(e){}};
+const toast=$('#toast');
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1800)};
+const drawBag=()=>{
+  const ids=Object.keys(bag).filter(id=>byId(id)&&bag[id]>0);
+  const n=ids.reduce((a,id)=>a+bag[id],0),tot=ids.reduce((a,id)=>a+bag[id]*byId(id).preco,0);
+  $('#bagCount').textContent=n;
+  $('#items').innerHTML=ids.length?ids.map(id=>{const p=byId(id);return `<div class="it"><img src="${img(id)}" alt=""><div><strong>${p.nome}</strong><span class="m">${brl(p.preco)}</span></div><div class="qty"><button data-q="${id}" data-d="-1" aria-label="Diminuir ${p.nome}">−</button><span>${bag[id]}</span><button data-q="${id}" data-d="1" aria-label="Aumentar ${p.nome}">+</button></div></div>`}).join(''):'<p class="empty">Sua sacola está vazia por enquanto.<br>Que tal dar uma olhada na coleção?</p>';
+  $('#bagFoot').innerHTML=ids.length?`<div class="tot"><span>Total</span><span>${brl(tot)}</span></div><button class="btn" id="checkout">Finalizar pedido</button><p class="note">Simulação pedagógica: nenhum valor será cobrado.</p>`:`<a class="btn ghost" href="#colecao" data-close>Ver a coleção</a>`;
+};
+const add=id=>{bag[id]=(bag[id]||0)+1;save();drawBag();say(byId(id).nome+' foi para a sacola!')};
+const bagEl=$('#bag'),veil=$('#veil');
+const openBag=()=>{bagEl.classList.add('on');veil.classList.add('on');bagEl.setAttribute('aria-hidden','false');$('#closeBag').focus()};
+const closeBag=()=>{bagEl.classList.remove('on');veil.classList.remove('on');bagEl.setAttribute('aria-hidden','true')};
+$('#openBag').onclick=openBag;$('#closeBag').onclick=closeBag;veil.onclick=closeBag;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBag()});
+bagEl.addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]');
+  if(q){const id=q.dataset.q;bag[id]=Math.max(0,(bag[id]||0)+ +q.dataset.d);if(!bag[id])delete bag[id];save();drawBag();return}
+  if(e.target.closest('[data-close]')){closeBag();return}
+  if(e.target.closest('#checkout')){bag={};save();drawBag();$('#items').innerHTML='<p class="empty"><strong style="font-size:20px;color:var(--ink)">Pedido recebido, valeu!</strong><br>Como este é um site pedagógico, nada foi cobrado nem será enviado. Obrigado por testar a Abacap!!</p>'}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)add(b.dataset.add)});
+drawBag();
+
+/* quiz */
+const box=$('#quizBox');let step=0,pts={};
+const drawQ=()=>{
+  if(step>=Q.length)return drawRes();
+  const q=Q[step];
+  box.innerHTML=`<div class="prog"><i style="width:${step/Q.length*100}%"></i></div><p class="step">Pergunta ${step+1} de ${Q.length}</p><h3>${q.t}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o.l}<small>${o.s}</small></button>`).join('')}</div>`;
+};
+const drawRes=()=>{
+  const best=P.slice().sort((a,b)=>(pts[b.id]||0)-(pts[a.id]||0))[0];
+  box.innerHTML=`<div class="prog"><i style="width:100%"></i></div><p class="step">Resultado</p><div class="result"><img src="${img(best.id)}" alt="Boné ${best.nome}"><div><p class="script">O seu boné ideal é…</p><h3 style="margin:4px 0 8px">${best.nome}</h3><p style="margin:0;color:var(--muted)">${best.res}</p><p class="price" style="margin:10px 0 0">${brl(best.preco)}</p><div class="acts"><button class="btn sm" data-add="${best.id}">Adicionar à sacola</button><button class="btn sm ghost" data-see="${best.id}">Ver no catálogo</button><button class="btn sm ghost" data-redo>Refazer o quiz</button></div></div></div>`;
+};
+box.addEventListener('click',e=>{
+  const o=e.target.closest('[data-o]');
+  if(o){const p=Q[step].o[+o.dataset.o].p;for(const k in p)pts[k]=(pts[k]||0)+p[k];step++;drawQ();return}
+  if(e.target.closest('[data-redo]')){step=0;pts={};drawQ();return}
+  const s=e.target.closest('[data-see]');
+  if(s){filtro='Todos';drawChips();drawGrid();const c=document.getElementById('card-'+s.dataset.see);if(c){c.scrollIntoView({block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),2200)}}
+});
+drawQ();
+}
+</script>
+</body>
+</html>
